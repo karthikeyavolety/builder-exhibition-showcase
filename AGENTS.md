@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The hero's 3D scene is built on three.js with React Three Fiber (`src/components/site/HeroScene.tsx`), loaded with `React.lazy` behind `<ClientOnly>` so the page still server-renders. Before changing the scene, its rendering or its performance, read the `3d-game` skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes the obvious fix misses.
+- All other depth effects are CSS 3D transforms driven by the utilities in `src/styles.css` (`tilt-card`, `lift-*`, `hall-floor`). Why: one WebGL canvas keeps the page fast on phones.
+- Page copy and image references live in `src/lib/site-content.ts`; images are Lovable asset pointers in `src/assets`. Why: the original content must stay in one auditable place.
